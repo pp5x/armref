@@ -163,7 +163,9 @@ def page_header(
 ) -> None:
     header = html.Element("header", attrib={"class": "site-header"})
     body.insert(0, header)
-    add(header, "a", "Arm Reference", href=prefix + "index.html")
+    home_link = add(header, "a", "← Home", href=prefix + "index.html")
+    if not prefix:
+        home_link.set("class", "home-link-hidden")
     search = add(header, "pagefind-searchbox", shortcut="mod+k")
     if autofocus:
         search.set("autofocus", "")
