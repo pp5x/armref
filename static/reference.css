@@ -172,6 +172,49 @@ table {
   border-collapse: collapse;
 }
 
+div.explanations > table {
+  width: 100%;
+  table-layout: fixed;
+  border: var(--rule);
+}
+
+div.explanations > table + table {
+  margin-top: -1px;
+}
+
+div.explanations .asyn-l {
+  width: 14ch;
+}
+
+@media (max-width: 30rem) {
+  div.explanations .asyn-l {
+    width: 30%;
+  }
+}
+
+div.explanations > table > tbody > tr > td {
+  padding: 0.45rem 0.65rem;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  border: var(--rule);
+}
+
+div.explanations > table > tbody > tr > td:first-child {
+  background: var(--surface);
+}
+
+div.explanations td > p:first-of-type {
+  margin-top: 0;
+}
+
+div.explanations td > :last-child {
+  margin-bottom: 0;
+}
+
+div.explanations td > p + p {
+  margin-top: 0.5rem;
+}
+
 .regdiagram {
   width: 100%;
   font-size: 0.8rem;
@@ -214,6 +257,18 @@ table {
   outline: 2px solid var(--link);
   outline-offset: 2px;
   scroll-margin-top: var(--space);
+}
+
+/* Arm's symbol fragment targets are empty anchors inside definition cells. */
+div.explanations td:has(> a[id]:target) {
+  background: var(--range);
+  outline: 2px solid var(--link);
+  outline-offset: -2px;
+}
+
+div.explanations td > a[id]:target {
+  background: none;
+  outline: none;
 }
 
 .armarm-xref,
