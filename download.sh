@@ -1,6 +1,15 @@
 #!/usr/bin/env sh
 set -eu
 
+if command -v sha256sum >/dev/null 2>&1; then
+    checksum_command() { sha256sum; }
+elif command -v shasum >/dev/null 2>&1; then
+    checksum_command() { shasum -a 256; }
+else
+    printf '%s\n' 'Install sha256sum or shasum.' >&2
+    exit 1
+fi
+
 cd "$(dirname "$0")"
 destination=${1:-ref}
 mkdir -p "$destination"
@@ -10,7 +19,21 @@ trap 'rm -rf "$stage"' EXIT
 trap 'exit 1' HUP INT TERM
 
 verified() {
-    printf '%s  %s\n' "$1" "$2" | sha256sum --check --status
+    digest=$(checksum_command < "$2") || return 1
+    [ "${digest%% *}" = "$1" ]
+}
+
+download_file() {
+    if verified "$2" "$3" 2>/dev/null; then
+        return
+    fi
+    printf '\n==> Downloading %s\n' "${1##*/}" >&2
+    wget -O "$stage/download" "$1"
+    verified "$2" "$stage/download" || {
+        printf 'Checksum mismatch for %s\n' "$1" >&2
+        exit 1
+    }
+    mv "$stage/download" "$3"
 }
 
 download() {
@@ -19,14 +42,7 @@ download() {
     url=$3
     checksum=$4
     archive="$destination/$category.tar.gz"
-    if ! verified "$checksum" "$archive" 2>/dev/null; then
-        wget -O "$stage/$category.tar.gz" "$url"
-        verified "$checksum" "$stage/$category.tar.gz" || {
-            printf 'Checksum mismatch for %s\n' "$url" >&2
-            exit 1
-        }
-        mv "$stage/$category.tar.gz" "$archive"
-    fi
+    download_file "$url" "$checksum" "$archive"
 
     mkdir -p "$destination/$category"
     if [ ! -d "$destination/$category/$release" ]; then

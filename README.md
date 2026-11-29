@@ -15,17 +15,10 @@ The [MIT license](LICENSE) applies only to original work authored for this
 repository. Arm’s XML, XSLT, and documentation, including Arm
 material in the generated pages, are subject to Arm’s terms.
 
-## Build and serve
+## Run locally
 
-Install [uv](https://docs.astral.sh/uv/), `wget`, `sha256sum`, and GNU tar.
-From the repository root, run:
-
-```sh
-./download.sh
-uv run --locked python generate.py
-uv run --locked python -m http.server --bind 127.0.0.1 --directory dist
-```
-
-Open [localhost:8000](http://localhost:8000/). Press **Ctrl+K** or **Cmd+K**
-on macOS to focus search. To host the site elsewhere, serve the entire
-`dist/` directory, including its `pagefind/` subdirectory.
+1. Install [just](https://just.systems/) 1.56 or newer,
+   [uv](https://docs.astral.sh/uv/), `wget`, `tar`, and either
+   `sha256sum` or `shasum`.
+2. Run `just` from the repository root.
+3. Open [http://127.0.0.1:8000](http://127.0.0.1:8000).

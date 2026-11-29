@@ -6,6 +6,7 @@
 /.armref-*/
 
 # Local tooling and Python caches
+/.env
 /.jj/
 /.venv/
 /.ruff_cache/
